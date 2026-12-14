@@ -95,7 +95,7 @@ pub fn button(state: &mut crate::state::State, event: ButtonPressEvent) {
                         let main = state.workspace().main_area.clone();
                         if !main.is_empty() {
                             state.mut_workspace().main_area = vec![];
-                            crate::windows::core::send_side_space(state, main, None);
+                            crate::windows::core::send_side_space(state, main, 0);
                         }
                         crate::windows::core::fill_main_space(state, move_target);
                         state.current_monitor = current_monitor;
@@ -305,7 +305,7 @@ pub fn key(state: &mut crate::state::State, event: KeyReleaseEvent) {
                         let move_aside = state.workspace().main_area.clone();
                         if !move_aside.is_empty() {
                             state.mut_workspace().main_area = vec![];
-                            crate::windows::core::send_side_space(state, move_aside, None);
+                            crate::windows::core::send_side_space(state, move_aside, 0);
                         }
                         crate::windows::core::fill_main_space(state, move_target);
                         state.current_workspace = real_current_workspace; // TODO: gross temp set
@@ -358,7 +358,7 @@ pub fn key(state: &mut crate::state::State, event: KeyReleaseEvent) {
                 let main = state.workspace().main_area.clone();
                 if !main.is_empty() {
                     state.mut_workspace().main_area = vec![];
-                    crate::windows::core::send_side_space(state, main, None);
+                    crate::windows::core::send_side_space(state, main, 0);
                 }
                 crate::windows::core::fill_main_space(state, move_target);
             }

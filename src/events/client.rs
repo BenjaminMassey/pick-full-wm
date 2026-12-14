@@ -115,7 +115,7 @@ pub fn message(state: &mut crate::state::State, event: ClientMessageEvent) {
         let move_aside = state.workspace().main_area.clone();
         if !move_aside.is_empty() {
             state.mut_workspace().main_area = vec![];
-            crate::windows::core::send_side_space(state, move_aside, None);
+            crate::windows::core::send_side_space(state, move_aside, 0);
         }
         crate::windows::core::fill_main_space(state, vec![event.window]);
         state.current_monitor = real_current_monitor; // TODO: gross temp set

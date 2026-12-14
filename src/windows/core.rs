@@ -66,18 +66,14 @@ pub fn focus_main_window(state: &mut crate::state::State, window: Window) {
     }
 }
 
-pub fn send_side_space(state: &mut crate::state::State, area: Vec<Window>, index: Option<usize>) {
+pub fn send_side_space(state: &mut crate::state::State, area: Vec<Window>, index: usize) {
     for window in &area {
         remove_side_window(state, *window);
     }
     state.all_windows.extend(&area);
     if !area.is_empty() {
         let side_areas = &mut state.mut_workspace().side_areas;
-        if let Some(index) = index {
-            side_areas.insert(index.min(side_areas.len()), area);
-        } else {
-            side_areas.push(area);
-        }
+        side_areas.insert(index.min(side_areas.len()), area);
     }
     crate::windows::layout::layout_side_space(state);
 }
@@ -119,11 +115,15 @@ pub fn swap_side_area(state: &mut crate::state::State, index: usize, focus: Opti
     state.mut_workspace().main_focus = focus;
     fill_main_space(state, area);
     if !existing.is_empty() {
-        if state.settings.layout.swap_not_stack {
-            send_side_space(state, existing, Some(index));
-        } else {
-            send_side_space(state, existing, None);
-        }
+        send_side_space(
+            state,
+            existing,
+            if state.settings.layout.swap_not_stack {
+                index
+            } else {
+                0
+            },
+        );
     }
 }
 
@@ -150,7 +150,7 @@ pub fn pop_split(state: &mut crate::state::State) {
     }
     if let Some(popped) = state.mut_workspace().main_area.pop() {
         log::info!("Popping main window {} off the split.", popped);
-        send_side_space(state, vec![popped], None);
+        send_side_space(state, vec![popped], 0);
     }
 }
 

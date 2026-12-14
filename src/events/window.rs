@@ -184,10 +184,10 @@ pub fn map_request(state: &mut crate::state::State, event: MapRequestEvent) {
         // a fullscreen main keeps the screen: new windows open on the side
         if state.settings.layout.new_to_main && !state.workspace().is_fullscreen() {
             state.mut_workspace().main_area = vec![];
-            crate::windows::core::send_side_space(state, main, None);
+            crate::windows::core::send_side_space(state, main, 0);
             crate::windows::core::fill_main_space(state, vec![event.window]);
         } else {
-            crate::windows::core::send_side_space(state, vec![event.window], None);
+            crate::windows::core::send_side_space(state, vec![event.window], 0);
         }
     } else {
         crate::windows::core::fill_main_space(state, vec![event.window]);
